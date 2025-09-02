@@ -1,0 +1,84 @@
+{% include 'users/navbar.html' %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-top: 30px;
+    }
+
+    .category {
+        background-color: white;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 800px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .category h2 {
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .category p {
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    .recipe-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    .recipe-list li {
+        background-color: #f0f0f0;
+        margin-bottom: 10px;
+        padding: 15px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .recipe-list li:hover {
+        background-color: #e0e0e0;
+    }
+
+    .recipe-list strong {
+        font-size: 1.1em;
+        color: #333;
+    }
+
+    .recipe-list em {
+        color: #555;
+    }
+</style>
+
+<h1>Food Menu</h1>
+
+{% for category in categories %}
+    <div class="category">
+        <h2>{{ category.name }}</h2>
+        <p>{{ category.description }}</p>
+
+        <ul class="recipe-list">
+        {% for recipe in recipes %}
+            {% if recipe.category == category %}
+                <li>
+                    <strong>{{ recipe.name }}</strong><br>
+                    <em>Ingredients:</em> {{ recipe.ingredients }}<br>
+                    <em>Instructions:</em> {{ recipe.instructions }}
+                </li>
+            {% endif %}
+        {% endfor %}
+        </ul>
+    </div>
+{% empty %}
+    <p style="text-align:center; color:#777;">No categories found.</p>
+{% endfor %}

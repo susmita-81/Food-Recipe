@@ -1,0 +1,118 @@
+{% load static %}
+{% include 'users/navbar.html' %}
+
+<head>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<style>
+    body {
+        background-image: url("{% static 'images/cccc.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 20px;
+        background: linear-gradient(to right, #e48f8f, #ddd5cf);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .category-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 40px;
+        padding-bottom: 50px;
+    }
+
+    .category-box {
+        display: block;
+        width: 220px;
+        height: 220px;
+        text-decoration: none;
+        color: white;
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+        border: 2px solid transparent;
+        background: rgba(0,0,0,0.2);
+        backdrop-filter: blur(4px);
+    }
+
+    /* Focus or hover effect */
+    .category-box:hover, 
+    .category-box:focus {
+        transform: scale(1.1);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+        border: 2px solid #ffffffaa;
+        z-index: 1;
+    }
+
+    .category-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease, filter 0.4s ease;
+        filter: brightness(0.85);
+    }
+
+    .category-box:hover img, 
+    .category-box:focus img {
+        transform: scale(1.15);
+        filter: brightness(1);
+    }
+
+    .category-box span {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: rgba(0,0,0,0.6);
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .category-box:hover span, 
+    .category-box:focus span {
+        background-color: rgba(255,255,255,0.85);
+        color: #333;
+        transform: translateX(-50%) translateY(-5px);
+    }
+</style>
+
+<h1>Select a Food Category</h1>
+
+<div class="category-container">
+    {% for category in categories %}
+        <a href="{% url 'recipes_by_category' category.id %}" class="category-box" tabindex="0">
+            {% if category.image %}
+                <img src="{{ category.image.url }}" alt="{{ category.name }}">
+            {% else %}
+                <div style="width:100%; height:100%; background-color:#007bff;"></div>
+            {% endif %}
+            <span>{{ category.name }}</span>
+        </a>
+    {% empty %}
+        <p>No categories available.</p>
+    {% endfor %}
+</div>
+
+{% include 'users/footer.html' %}

@@ -1,0 +1,85 @@
+<head>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<!-- navbar.html -->
+<nav style="background-color:transparent; box-shadow: 0 4px 8px rgba(0,0,0,0.3); padding: 15px; border-radius: 8px;">
+    <div style="max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div>
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            <a href="{% url 'category_list' %}" class="nav-link">Categories</a>
+            <a href="{% url 'login' %}" class="nav-link">Login</a>
+            <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+        </div>
+
+        <div style="display: flex; align-items: center;">
+            <!-- Search form -->
+            <form method="GET" action="{% url 'search_recipes' %}" style="display:flex; align-items:center;">
+                <input type="text" name="q" placeholder="Search recipes..." class="search-input">
+                <button type="submit">
+                    <i class="fas fa-search search-icon"></i>
+                </button>
+            </form>
+            
+            <div style="color: white; font-weight: bold; margin-left: 15px;">
+                Welcome {% if request.user.is_authenticated %}{{ request.user.username }}{% else %}Guest{% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* Navbar links */
+    nav a.nav-link {
+        color: white;
+        text-decoration: none;
+        margin-right: 15px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    nav a.nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    /* Input focus */
+    form input[type="text"].search-input:focus {
+        outline: 2px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 0 8px rgba(255,255,255,0.5);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        nav div {
+            display: block;
+            text-align: center;
+            margin-top: 5px;
+        }
+        nav div:first-child a.nav-link {
+            display: inline-block;
+            margin: 5px 0;
+        }
+        form {
+            margin-top: 10px;
+            justify-content: center;
+        }
+    }
+
+    /* Search icon */
+    .search-icon {
+        font-size: 20px;  
+        color: rgb(42, 189, 13);
+    }
+
+    /* Button style */
+    form button {
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 5px 10px;
+    }
+</style>
